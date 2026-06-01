@@ -1,0 +1,14 @@
+ 
+<p>hom works!</p>
+<form [formGroup] = "reactiveform">
+<div formArrayName="phoneNumber">
+  <div *ngFor="let dat of reactiveform.get('phoneNumber').controls; index as i"> 
+<input type="text" formControlName =  {{i}}  placeholder="phone Number">
+<button (click)="removePhoneNumber(i)">Remove</button>
+</div>
+</div>
+<button (click)="addPhoneNumber()"> Add</button>
+  </form>
+
+
+

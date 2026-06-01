@@ -1,0 +1,79 @@
+<p>reactiveform works!</p>
+<p>reactive works!</p>
+<!-- src/app/user-form/user-form.component.html -->
+
+<h1 class="header">GeeksforGeeks</h1>
+<h3>Reactive Forms in Angular</h3>
+
+<form [formGroup]="reactiveform" (ngSubmit)="onSubmit()">
+    <!-- Existing Fields -->
+    <label for="name">Name:</label>
+    <input id="name" type="text" formControlName="name">
+    <div *ngIf="reactiveform.get('name')!.invalid && reactiveform.get('name')!.touched">
+        Name is required and must be at least 3 characters long.
+    </div>
+
+    <label for="email">Email:</label>
+    <input id="email" type="email" formControlName="email">
+    <div *ngIf="reactiveform.get('email')!.invalid && reactiveform.get('email')!.touched">
+        Enter a valid email address.
+    </div>
+
+    <label for="age">Age:</label>
+    <input id="age" type="number" formControlName="age">
+    <div *ngIf="reactiveform.get('age')!.invalid && reactiveform.get('age')!.touched">
+        Age is required and must be 18 or older.
+    </div>
+
+    <!-- New Fields -->
+    <label for="phoneNumber">Phone Number:</label>
+    <input id="phoneNumber" type="text" formControlName="phoneNumber">
+    <div *ngIf="reactiveform.get('phoneNumber')!.invalid &&
+                reactiveform.get('phoneNumber')!.touched">
+        Phone number is required and must be 10 digits.
+    </div>
+
+    <label for="address">Address:</label>
+    <input id="address" type="text" formControlName="address">
+    <div *ngIf="reactiveform.get('address')!.invalid && reactiveform.get('address')!.touched">
+        Address is required.
+    </div>
+
+    <label for="country">Country:</label>
+    <select id="country" formControlName="country">
+        <option value="" disabled>Select your country</option>
+        <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+    </select>
+    <div *ngIf="reactiveform.get('country')!.invalid && reactiveform.get('country')!.touched">
+        Country is required.
+    </div>
+
+    <label for="dateOfBirth">Date of Birth:</label>
+    <input id="dateOfBirth" type="date" formControlName="dateOfBirth">
+    <div *ngIf="reactiveform.get('dateOfBirth')!.invalid &&
+                reactiveform.get('dateOfBirth')!.touched">
+        Date of Birth is required.
+    </div>
+
+    <label for="password">Password:</label>
+    <input id="password" type="password" formControlName="password">
+    <div *ngIf="reactiveform.get('password')!.invalid && reactiveform.get('password')!.touched">
+        Password is required and must be at least 6 characters long.
+    </div>
+
+    <label for="confirmPassword">Confirm Password:</label>
+    <input id="confirmPassword" type="password" formControlName="confirmPassword">
+    <div *ngIf="reactiveform.get('confirmPassword')!.invalid &&
+                reactiveform.get('confirmPassword')!.touched">
+        Confirm Password is required.
+    </div>
+    <div *ngIf="reactiveform.errors?.['passwordsMismatch']">
+        Passwords do not match.
+    </div>
+
+    <button type="submit" [disabled]="reactiveform.invalid">Submit</button>
+</form>
+
+<div *ngIf="reactiveform.valid" class="form-data">
+    <pre>{{ reactiveform.value | json }}</pre>
+</div>

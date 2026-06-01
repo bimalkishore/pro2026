@@ -1,0 +1,23 @@
+<p>reactiveform-array works!</p>
+<form [formGroup]="formArray" (ngSubmit)="onSubmit()">
+  <label for="name">Name:</label>
+  <input id="name" formControlName="name" type="text">
+  
+  <label for="email">Email:</label>
+  <input id="email" formControlName="email" type="email">
+  
+  <label for="phoneNumber">Phone Number:</label>
+  <input id="phoneNumber" formControlName="phoneNumber" type="text">
+  <div formArrayName ="skills">
+    <div *ngFor="let skill of formArray.get('skills').controls; let i=index"  [formGroupName] = "i">
+        <label>Skill:</label>
+      <input formControlName = "skillName" type="text">
+       <label>Experience:</label>
+      <input formControlName = "experience" type="number">
+      <button type="button" (click)="removeSkill(i)">Remove</button>
+    </div>
+  </div>
+  <button type="button" (click)="addSkill()">Add Skill</button>
+  <button type="submit">Submit</button>
+</form>
+

@@ -1,0 +1,17 @@
+<p>productlist works!</p>
+@if (datalist){
+    {{datalist | json}}
+}
+
+@if(errorMessage){
+    {{errorMessage | json}}
+}
+<!----
+@for(pro of datalist; track pro.id){
+    <ul>
+        <li> {{pro.title}}</li>
+        <li> {{pro.price}}</li>
+        <li> {{pro.rating}}</li>
+    </ul>
+},
+-------->
